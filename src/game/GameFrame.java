@@ -3,6 +3,8 @@ package game;
 import java.awt.*;
 import java.awt.image.BufferStrategy;
 
+import static game.Main.squareWidth;
+
 public class GameFrame extends Canvas {
     /** The master GUI object which initialized this. */
     private final GUI gui;
@@ -96,10 +98,12 @@ public class GameFrame extends Canvas {
         BufferStrategy bs = getBufferStrategy();
         Graphics g = bs.getDrawGraphics();
         board.drawAll(g);
-        if (currPlayerID == 1) {
-            g.drawString("Player 1 wins!", 0, 0);
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 48));
+        int width = gui.windowWidth();
+        if (board.winner() == 0) {
+            g.drawString("Player 1 wins!", width * 11 / 30, squareWidth * 4 / 5);
         } else {
-            g.drawString("Player 2 wins!", 0, 0);
+            g.drawString("Player 2 wins!", width * 11 / 30, squareWidth * 4 / 5);
         }
         bs.show();
         g.dispose();

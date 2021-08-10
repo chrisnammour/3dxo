@@ -8,7 +8,7 @@ public class Main {
     /** The only two settings in the game: the dimension of the cube,
      * and the width of each square in pixels. */
     public static final int cubeLength = 4;
-    public static final int squareWidth = 50;
+    public static final int squareWidth = 60;
     /** The background color of the board. */
     public static final Color bgColor = new Color(230, 230, 230);
     /** Stores the current game's GUI controller. */

@@ -1,6 +1,8 @@
 package game;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Stack;
 
 import static game.Main.*;
 
@@ -12,6 +14,8 @@ public class Board {
     /** All squares in this Board, saved as a 3d array. */
     private final SquareFill[][][] squares
             = new SquareFill[cubeLength][cubeLength][cubeLength];
+    /** A list of square coordinates, in order of the moves made on them. */
+    private final Stack<int[]> moves = new Stack<>();
     /** The winner player's ID. Negative if neither player has won. */
     private int winner = -1;
 
@@ -35,9 +39,18 @@ public class Board {
             } else {
                 squares[coords[0]][coords[1]][coords[2]] = SquareFill.O;
             }
+            moves.add(coords);
             return true;
         }
         return false;
+    }
+
+    /** Undoes the last move made, if not in a winning state. */
+    public void undo() {
+        if (!moves.isEmpty() && winner < 0) {
+            int[] last = moves.pop();
+            squares[last[0]][last[1]][last[2]] = SquareFill.EMPTY;
+        }
     }
 
     /** Returns the player ID of the player who has won the game.
@@ -45,7 +58,36 @@ public class Board {
      * changes the appropriate line to WIN_X or WIN_O, and saves the ID. */
     public int winner() {
         if (winner >= 0) return winner;
-        return -1; //FIXME
+        ArrayList<Line> winningLines = new ArrayList<>();
+        for (Line l : Line.lines()) {
+            if (l.isWinner(this)) {
+                winningLines.add(l);
+            }
+        }
+        if (!winningLines.isEmpty()) {
+            SquareFill winType = winningLines.get(0).headType(this);
+            if (winType == SquareFill.X) {
+                winner = 0;
+            } else if (winType == SquareFill.O) {
+                winner = 1;
+            }
+            for (Line l : winningLines) {
+                for (int[] coords : l) {
+                    makeWinSquare(coords);
+                }
+            }
+        }
+        return winner;
+    }
+
+    /** Changes the type of the square at [x, y, z] to its winner version. */
+    private void makeWinSquare(int[] coords) {
+        SquareFill s = getSquare(coords);
+        if (s == SquareFill.X) {
+            squares[coords[0]][coords[1]][coords[2]] = SquareFill.X_WIN;
+        } else if (s == SquareFill.O) {
+            squares[coords[0]][coords[1]][coords[2]] = SquareFill.O_WIN;
+        }
     }
 
     /** Returns whether the square at [x, y, z] is currently empty.
@@ -208,6 +250,21 @@ public class Board {
                 && x >= 0 && y >= 0 && z >= 0;
     }
 
+    /** Returns a list of all empty squares in the board. */
+    public ArrayList<int[]> emptySquares() {
+        ArrayList<int[]> empty = new ArrayList<>();
+        for (int x = 0; x < cubeLength; x += 1) {
+            for (int y = 0; y < cubeLength; y += 1) {
+                for (int z = 0; z < cubeLength; z += 1) {
+                    if (squares[x][y][z] == SquareFill.EMPTY) {
+                        empty.add(new int[]{x, y, z});
+                    }
+                }
+            }
+        }
+        return empty;
+    }
+
     @Override
     public String toString() {
         String str = "";
@@ -218,13 +275,13 @@ public class Board {
                 }
                 str += "\n";
             }
-            str += "\n\n";
+            str += "\n";
         }
         return str;
     }
 
     /** All possible states for a square to be in. */
-    private enum SquareFill {
+    public enum SquareFill {
         EMPTY {
             @Override
             public String toString() {

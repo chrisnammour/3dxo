@@ -84,7 +84,7 @@ public class GUI extends Canvas {
         newGameMenu.add(helpButton);
 
         window.setJMenuBar(menuBar);
-        window.pack();
+        window.pack(); //FIXME add undo
     }
 
     /** Handles input from the Menu bar's check- and radio-buttons. */

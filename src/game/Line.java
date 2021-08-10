@@ -1,0 +1,99 @@
+package game;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
+
+import game.Board.SquareFill;
+
+import static game.Main.cubeLength;
+
+
+public class Line implements Iterable<int[]> {
+    /** The coordinates of the squares in this Line. */
+    private final int[][] squares = new int[cubeLength][3];
+
+    /** Creates a Line starting at (x, y, z) and moving in the directions
+     * specified by dx, dy, dz. */
+    private Line(int x, int y, int z, int dx, int dy, int dz) {
+        for (int i = 0; i < cubeLength; i += 1) {
+            squares[i] = new int[]{x + dx * i, y + dy * i, z + dz * i};
+        }
+    }
+
+    /** Returns whether this line is a winner on B. */
+    public boolean isWinner(Board b) {
+        SquareFill start = b.getSquare(squares[0]);
+        if (start != SquareFill.EMPTY) {
+            for (int i = 1; i < cubeLength; i += 1) {
+                SquareFill next =  b.getSquare(squares[i]);
+                if (next != start) {
+                    return false;
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /** Returns the square type of its first square on B. */
+    public SquareFill headType(Board b) {
+        return b.getSquare(squares[0]);
+    }
+
+    @Override
+    public Iterator<int[]> iterator() {
+        return Arrays.stream(squares).iterator();
+    }
+
+    /** Stores all possible lines for easy access. */
+    private static final ArrayList<Line> LINES = new ArrayList<>();
+
+    static {
+        for (int x = 0; x < cubeLength; x += 1) {
+            for (int y = 0; y < cubeLength; y += 1) {
+                LINES.add(new Line(x, y, 0, 0, 0, 1));
+            }
+        }
+        for (int x = 0; x < cubeLength; x += 1) {
+            for (int z = 0; z < cubeLength; z += 1) {
+                LINES.add(new Line(x, 0, z, 0, 1, 0));
+            }
+        }
+        for (int y = 0; y < cubeLength; y += 1) {
+            for (int z = 0; z < cubeLength; z += 1) {
+                LINES.add(new Line(0, y, z, 1, 0, 0));
+            }
+        }
+        for (int x = 0; x < cubeLength; x += 1) {
+            LINES.add(new Line(x, 0, 0, 0, 1, 1));
+            LINES.add(new Line(x, cubeLength - 1, 0, 0, -1, 1));
+        }
+        for (int y = 0; y < cubeLength; y += 1) {
+            LINES.add(new Line(0, y, 0, 1, 0, 1));
+            LINES.add(new Line(cubeLength - 1, y, 0, -1, 0, 1));
+        }
+        for (int z = 0; z < cubeLength; z += 1) {
+            LINES.add(new Line(0, 0, z, 1, 1, 0));
+            LINES.add(new Line(cubeLength - 1, 0, z, -1, 1, 0));
+        }
+        LINES.add(new Line(0, 0, 0, 1, 1, 1));
+        LINES.add(new Line(cubeLength - 1, 0, 0, -1, 1, 1));
+        LINES.add(new Line(0, cubeLength - 1, 0, 1, -1, 1));
+        LINES.add(new Line(0, 0, cubeLength - 1, 1, 1, -1));
+    }
+
+    /** Returns the statically saved list of Lines. */
+    public static ArrayList<Line> lines() {
+        return LINES;
+    }
+
+    @Override
+    public String toString() {
+        String s = "";
+        for (int[] sq : squares) {
+            s += Arrays.toString(sq) + ", ";
+        }
+        return s;
+    }
+}
