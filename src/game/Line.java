@@ -8,7 +8,10 @@ import game.Board.SquareFill;
 
 import static game.Main.cubeLength;
 
-
+/** Represents a sequence of squares on the board, which could potentially be winners.
+ * The class keeps track of all possible such lines by caching them statically,
+ * with easy iteration. Each Line instance can check if it is already a winner,
+ * or can manually be iterated over its squares' coordinates. */
 public class Line implements Iterable<int[]> {
     /** The coordinates of the squares in this Line. */
     private final int[][] squares = new int[cubeLength][3];

@@ -3,11 +3,15 @@ package game;
 import java.awt.*;
 
 /** 3D naughts and crosses.
- * Here I manage initialization of each game round, */
+ * @author Christopher Nammour.
+ * Here I manage initialization of the game, with one master GUI window,
+ * and its inner GameFrame for the game mechanics and updating graphics.
+ * This class also stores global setting that can only be changed by manually
+ * editing the code. */
 public class Main {
-    /** The only two settings in the game: the dimension of the cube,
-     * and the width of each square in pixels. */
+    /** The dimension of the cube: how many unit squares per side. */
     public static final int cubeLength = 4;
+    /** The width of each unit square in pixels. */
     public static final int squareWidth = 60;
     /** The background color of the board. */
     public static final Color bgColor = new Color(230, 230, 230);

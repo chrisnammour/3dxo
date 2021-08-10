@@ -6,10 +6,10 @@ import java.util.Stack;
 
 import static game.Main.*;
 
-/** Represents the current state of the board, with width _cubeLength.
+/** Represents the current state of the board, with (Main.cubeLength)^3 squares.
  * Each square can be empty, X, or O -- or a winning square.
- * Handles drawing and changing of squares.
- * Can be copied to simulate moves. */
+ * Handles making moves, undoing them, and checking for a winning position.
+ * Also draws squares. Can be copied to simulate moves. */
 public class Board {
     /** All squares in this Board, saved as a 3d array. */
     private final SquareFill[][][] squares
@@ -119,7 +119,7 @@ public class Board {
         }
     }
 
-    /** Draws the square at [x, y, z] on G. */
+    /** Draws the square at [x, y, z] on G, depending on its SquareFill. */
     public void draw(int[] coords, Graphics g) {
         int[] corner = squarePixels(coords);
         int px = corner[0], py = corner[1];
@@ -288,33 +288,28 @@ public class Board {
     /** All possible states for a square to be in. */
     public enum SquareFill {
         EMPTY {
-            @Override
             public String toString() {
                 return "_";
             }
         },
-        X {
-            @Override
-            public String toString() {
-                return "x";
-            }
-        },
         O {
-            @Override
             public String toString() {
                 return "o";
             }
         },
-        X_WIN {
-            @Override
-            public String toString() {
-                return "X";
-            }
-        },
         O_WIN {
-            @Override
             public String toString() {
                 return "O";
+            }
+        },
+        X {
+            public String toString() {
+                return "x";
+            }
+        },
+        X_WIN {
+            public String toString() {
+                return "X";
             }
         }
     }

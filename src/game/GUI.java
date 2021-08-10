@@ -18,7 +18,7 @@ public class GUI extends Canvas {
     private final GameFrame gameFrame;
 
     /** Initializes the outer window with a default size, centered on the screen.
-     * Adds an inner game.GameFrame to it, saving it statically and starting its loop. */
+     * Adds an inner GameFrame to it, which is saved and never changed. */
     GUI() {
         window = new JFrame("3D XO");
 
@@ -97,7 +97,7 @@ public class GUI extends Canvas {
     }
 
     /** Handles input from the Menu bar's buttons. */
-    public class InputMenuBar implements ActionListener {
+    private class InputMenuBar implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             switch (e.getActionCommand()) {
@@ -113,8 +113,7 @@ public class GUI extends Canvas {
         }
     }
 
-    /** Interrupts the current round, and starts a new round with the given
-     * number of humanPlayers currently active. Updates settings and menu. */
+    /** Starts a new round with the given number of humanPlayers. */
     private void newRound(int humanPlayers) {
         gameFrame.newRound(humanPlayers, 0, new Board());
     }

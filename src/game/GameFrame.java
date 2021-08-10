@@ -117,14 +117,11 @@ public class GameFrame extends Canvas implements Runnable {
         g.dispose();
     }
 
-    /** Interrupts the game loop if it is running. */
+    /** Interrupts the game loop if it is running. Forces human move search to stop. */
     private void stopLoop() {
         if (looping) {
             terminate = true;
-            Player curr = players[currPlayerID];
-            if (curr instanceof HumanPlayer) {
-                ((HumanPlayer) curr).giveUp();
-            }
+            players[currPlayerID].giveUp();
         }
     }
 

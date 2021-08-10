@@ -8,6 +8,8 @@ import java.util.Arrays;
 import static game.Main.cubeLength;
 import static game.Main.squareWidth;
 
+/** Monitors the screen for any clicks, and converts them into squares and moves
+ * to be sent to the gameframe for processing. */
 public class InputMouse implements MouseListener {
 
     /** Tracks the last square clicked, to be compared to release.
@@ -19,12 +21,16 @@ public class InputMouse implements MouseListener {
 
     }
 
+    /** Saves the square which was clicked on, awaiting release. */
     @Override
     public void mousePressed(MouseEvent e) {
         Point p = e.getPoint();
         clickCoords = squareCoords(p.x, p.y);
     }
 
+    /** If the mouse was released on the same square as it was clicked,
+     * sends a move to the gameframe for eventual processing as a human's move,
+     * regardless of whether the move is legal. Resets the cached square. */
     @Override
     public void mouseReleased(MouseEvent e) {
         Point p = e.getPoint();
