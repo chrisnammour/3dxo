@@ -5,7 +5,7 @@ import java.awt.image.BufferStrategy;
 
 import static game.Main.squareWidth;
 
-public class GameFrame extends Canvas {
+public class GameFrame extends Canvas implements Runnable {
     /** The master GUI object which initialized this. */
     private final GUI gui;
     /** Whether the game loop is currently active. */
@@ -19,7 +19,7 @@ public class GameFrame extends Canvas {
     /** The Players of the game. */
     private final Player[] players = new Player[2];
 
-    /** Initializes the Game Frame with a InputKey processor. */
+    /** Initializes the Game Frame with a mouse-click processor. */
     public GameFrame(GUI g) {
         gui = g;
         setFocusable(true);
@@ -32,9 +32,9 @@ public class GameFrame extends Canvas {
     /** (Re)sets infrastructure, draws the whole frame, then starts a new round.
      * Starts with player=startPlayer, and numPlayers human players.
      * Assumes these values are valid. */
-    public void newRound(int numPlayers, int startPlayer) {
+    public void newRound(int numPlayers, int startPlayer, Board b) {
         stopLoop();
-        board = new Board();
+        board = b;
         currPlayerID = startPlayer;
         players[0] = new HumanPlayer();
         if (numPlayers == 1) {
@@ -43,29 +43,34 @@ public class GameFrame extends Canvas {
             players[1] = new HumanPlayer();
         }
         startFrame();
-        gameLoop();
+        Thread gameLoop = new Thread(this);
+        gameLoop.start();
     }
 
     /** Runs the game until someone wins, or it is terminated.
      * Alternates between players, each time asking for a move.
      * Verifies that this move is valid, and executes it if possible,
      * else asks for another. Displays the win when done. */
-    private void gameLoop() {
+    @Override
+    public void run() {
         looping = true;
         while (board.winner() < 0 && !terminate) {
             int[] moveCoords = players[currPlayerID].getMove(board);
             boolean moveMade = board.makeMove(moveCoords, currPlayerID);
-            while (!moveMade) {
+            while (!moveMade && !terminate) {
                 moveCoords = players[currPlayerID].getMove(board);
                 moveMade = board.makeMove(moveCoords, currPlayerID);
             }
-            drawSquare(moveCoords);
-            currPlayerID = 1 - currPlayerID;
+            if (moveMade) {
+                drawSquare(moveCoords);
+                currPlayerID = 1 - currPlayerID;
+            }
         }
         looping = false;
         if (!terminate) {
             displayWinner();
         }
+        terminate = false;
     }
 
     /** Draws every single sprite at the start of a game, and redraws the menu. */
@@ -111,10 +116,13 @@ public class GameFrame extends Canvas {
 
     /** Interrupts the game loop if it is running. */
     private void stopLoop() {
-        while (looping) {
+        if (looping) {
             terminate = true;
+            Player curr = players[currPlayerID];
+            if (curr instanceof HumanPlayer) {
+                ((HumanPlayer) curr).giveUp();
+            }
         }
-        terminate = false;
     }
 
     /** Send the given move to the current player, if human. */
@@ -122,6 +130,30 @@ public class GameFrame extends Canvas {
         Player curr = players[currPlayerID];
         if (curr instanceof HumanPlayer) {
             ((HumanPlayer) curr).saveMove(coords);
+        }
+    }
+
+    /** Undoes moves according to which players are playing.
+     * If single-player, and it's the human's turn, undoes two moves.
+     * Otherwise, only undoes 1. Only happens if board.undo() returns true. */
+    public void undoMoves() {
+        BufferStrategy bs = getBufferStrategy();
+        Graphics g = bs.getDrawGraphics();
+        boolean succeeded = false;
+        int startPlayer = currPlayerID;
+        int numPlayers = 1;
+        if (players[1] instanceof HumanPlayer) {
+            succeeded = board.undo(1);
+            startPlayer = 1 - currPlayerID;
+            numPlayers = 2;
+        } else if (currPlayerID == 0) {
+            succeeded = board.undo(2);
+        }
+        if (succeeded) {
+            stopLoop();
+            newRound(numPlayers, startPlayer, board);
+            bs.show();
+            g.dispose();
         }
     }
 }

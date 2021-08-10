@@ -30,7 +30,7 @@ public class InputMouse implements MouseListener {
         Point p = e.getPoint();
         int[] releaseCoords = squareCoords(p.x, p.y);
         if (Arrays.equals(releaseCoords, clickCoords)) {
-            gameFrame().sendMove(clickCoords);
+            Main.getGUI().getGameFrame().sendMove(clickCoords);
         }
         clickCoords = null;
     }
@@ -71,10 +71,5 @@ public class InputMouse implements MouseListener {
         }
 
         return new int[]{x, y, z};
-    }
-
-    /** Returns the current gameFrame in use. */
-    private static GameFrame gameFrame() {
-        return Main.getGUI().getGameFrame();
     }
 }

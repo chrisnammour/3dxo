@@ -45,12 +45,17 @@ public class Board {
         return false;
     }
 
-    /** Undoes the last move made, if not in a winning state. */
-    public void undo() {
-        if (!moves.isEmpty() && winner < 0) {
-            int[] last = moves.pop();
-            squares[last[0]][last[1]][last[2]] = SquareFill.EMPTY;
+    /** Undoes the last N moves made, if not in a winning state.
+     * Returns whether the operation was successful. */
+    public boolean undo(int n) {
+        if (moves.size() >= n && winner < 0) {
+            for (int i = 0; i < n; i += 1) {
+                int[] last = moves.pop();
+                squares[last[0]][last[1]][last[2]] = SquareFill.EMPTY;
+            }
+            return true;
         }
+        return false;
     }
 
     /** Returns the player ID of the player who has won the game.
@@ -93,7 +98,7 @@ public class Board {
     /** Returns whether the square at [x, y, z] is currently empty.
      * Returns false otherwise, or if the coordinates are invalid. */
     private boolean isEmpty(int[] coords) {
-        if (coords == null) {
+        if (coords == null || coords.length != 3) {
             return false;
         }
         int x = coords[0], y = coords[1], z = coords[2];
@@ -116,7 +121,6 @@ public class Board {
 
     /** Draws the square at [x, y, z] on G. */
     public void draw(int[] coords, Graphics g) {
-        int x = coords[0], y = coords[1], z = coords[2];
         int[] corner = squarePixels(coords);
         int px = corner[0], py = corner[1];
 
@@ -144,6 +148,7 @@ public class Board {
                 g.fillRect(px, py, squareWidth, squareWidth);
         }
 
+        int x = coords[0], y = coords[1];
         g.setColor(new Color(0, 0, 0));
         if (x > 0) {
             g.drawLine(px, py, px, py + squareWidth);

@@ -48,7 +48,7 @@ public class Main {
         }
         if (!terminate) {
             gui = new GUI();
-            gui.getGameFrame().newRound(players, starts);
+            gui.getGameFrame().newRound(players, starts, new Board());
         }
     }
 

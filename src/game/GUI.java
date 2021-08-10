@@ -75,19 +75,28 @@ public class GUI extends Canvas {
 
         newGameMenu.add(newTwoPlayer);
 
-        newGameMenu.addSeparator();
+        JMenu optionsMenu = new JMenu("Options");
+        menuBar.add(optionsMenu);
+
+        JMenuItem undoButton = new JMenuItem("Undo");
+        undoButton.setActionCommand("undo");
+        undoButton.addActionListener(listener);
+
+        optionsMenu.add(undoButton);
+
+        optionsMenu.addSeparator();
 
         JMenuItem helpButton = new JMenuItem("Help");
         helpButton.setActionCommand("help");
         helpButton.addActionListener(listener);
 
-        newGameMenu.add(helpButton);
+        optionsMenu.add(helpButton);
 
         window.setJMenuBar(menuBar);
-        window.pack(); //FIXME add undo
+        window.pack();
     }
 
-    /** Handles input from the Menu bar's check- and radio-buttons. */
+    /** Handles input from the Menu bar's buttons. */
     public class InputMenuBar implements ActionListener {
         @Override
         public void actionPerformed(ActionEvent e) {
@@ -96,6 +105,8 @@ public class GUI extends Canvas {
                     newRound(1); break;
                 case "2-player":
                     newRound(2); break;
+                case "undo":
+                    gameFrame.undoMoves(); break;
                 case "help":
                     displayHelpText();
             }
@@ -103,9 +114,9 @@ public class GUI extends Canvas {
     }
 
     /** Interrupts the current round, and starts a new round with the given
-     * number of HUMANPLAYERS currently active. Updates settings and menu. */
+     * number of humanPlayers currently active. Updates settings and menu. */
     private void newRound(int humanPlayers) {
-        gameFrame.newRound(humanPlayers, 0);
+        gameFrame.newRound(humanPlayers, 0, new Board());
     }
 
     /** Displays the help text file, src/help.html, over the current window. */
