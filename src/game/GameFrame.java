@@ -5,12 +5,15 @@ import java.awt.image.BufferStrategy;
 
 import static game.Main.squareWidth;
 
+/** Manages how the game runs. Contains the main game loop, from which
+ * it calls for moves, and responds to commands to undo them.
+ * Controls starting/stopping the game. */
 public class GameFrame extends Canvas implements Runnable {
     /** The master GUI object which initialized this. */
     private final GUI gui;
     /** Whether the game loop is currently active. */
     private boolean looping = false;
-    /** Whether the game loop shuold be terminated ASAP. */
+    /** Whether the game loop should be terminated ASAP. */
     private boolean terminate = false;
     /** The current Board. */
     private Board board;
