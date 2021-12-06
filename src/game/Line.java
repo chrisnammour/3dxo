@@ -46,7 +46,7 @@ public class Line implements Iterable<int[]> {
      * And the negative corresponding values for X's. */
     public int getScore(Board b) {
         int countOs = 0, countXs = 0;
-        for (int i = 1; i < cubeLength; i += 1) {
+        for (int i = 0; i < cubeLength; i += 1) {
             SquareFill next =  b.getSquare(squares[i]);
             if (next == SquareFill.O || next == SquareFill.O_WIN) {
                 countOs += 1;

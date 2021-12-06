@@ -39,7 +39,7 @@ public class Board {
                 }
             }
         }
-        winner = b.winner();
+        winner = b.getWinner();
     }
 
     /** Sets the current fill to X or O, depending on player ID, assumed 0 or 1.
@@ -95,6 +95,22 @@ public class Board {
             }
         }
         return winner;
+    }
+
+    /** Returns the current winner, without modifying the board or 'winner'. */
+    public int getWinner() {
+        if (winner >= 0) return winner;
+        for (Line l : Line.lines()) {
+            if (l.isWinner(this)) {
+                SquareFill winType = l.headType(this);
+                if (winType == SquareFill.X) {
+                    winner = 0;
+                } else if (winType == SquareFill.O) {
+                    winner = 1;
+                }
+            }
+        }
+        return -1;
     }
 
     /** Changes the type of the square at [x, y, z] to its winner version. */

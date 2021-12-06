@@ -1,6 +1,7 @@
 package game;
 
 import java.awt.*;
+import java.util.Random;
 
 /** 3D naughts and crosses.
  * @author Christopher Nammour.
@@ -15,6 +16,8 @@ public class Main {
     public static final int squareWidth = 60;
     /** The background color of the board. */
     public static final Color bgColor = new Color(230, 230, 230);
+    /** The entire game'' randomizer object, for reproducible results. */
+    public static final Random randomizer = new Random(17);
     /** Stores the current game's GUI controller. */
     private static GUI gui;
 
