@@ -13,7 +13,8 @@ public class MachinePlayer extends Player {
     private static final int INFTY = Integer.MAX_VALUE;
     /** Whether this player should stop searching for a move. */
     private boolean terminate = false;
-
+    /** Saves moves discovered by findMove. */
+    private int[] _foundMove;
 
     public int[] getMove(Board b, int k) {
         int x = 0, y = 0, z = 0;
@@ -24,7 +25,7 @@ public class MachinePlayer extends Player {
             z = r.nextInt(cubeLength);
         }
         terminate = false;
-        return new int[]{x, y, z};
+        return _foundMove;
     }
 
     @Override
@@ -42,19 +43,19 @@ public class MachinePlayer extends Player {
      *  Subsequent moves test for ALPHA as they call findMaxMove on Black.
      *  Searches up to DEPTH levels. Searching at level 0 simply returns
      *  a static estimate of the board value and does not set _foundMove. */
-    private float findMaxMove(Board board, int depth, boolean saveMove,
+    private int findMaxMove(Board board, int depth, boolean saveMove,
                               int alpha, int beta) {
-        if (board.gameOver()) {
+        if (board.winner() >= 0) {
             return boardWinner(board, depth);
         }
         if (depth == 0) {
             return evaluateBoard(board);
         }
-        float score;
-        float maxMove = -INFTY;
-        List<Move> moves = board.legalMoves();
-        for (Move move : moves) {
-            board.makeMove(move);
+        int score;
+        int maxMove = -INFTY;
+        ArrayList<int[]> moves = board.emptySquares();
+        for (int[] move : moves) {
+            board.makeMove(move, 1);
             score = findMinMove(board, depth - 1, false, alpha, beta);
             if (score > maxMove) {
                 alpha = maxMove = score;
@@ -62,15 +63,10 @@ public class MachinePlayer extends Player {
                     _foundMove = move;
                 }
             }
-            board.retract();
+            board.undo(1);
             if (alpha >= beta) {
                 return score;
             }
-        }
-        if (saveMove && (_foundMove == null
-                || _foundMove == twoMovesAgo(board))) {
-            int randint = getGame().randInt(moves.size());
-            _foundMove = moves.get(randint);
         }
         return maxMove;
     }
@@ -81,19 +77,19 @@ public class MachinePlayer extends Player {
      *  Subsequent moves test for BETA as they call findMaxMove on White.
      *  Searches up to DEPTH levels. Searching at level 0 simply returns
      *  a static estimate of the board value and does not set _foundMove. */
-    private float findMinMove(Board board, int depth, boolean saveMove,
-                              float alpha, float beta) {
-        if (board.gameOver()) {
+    private int findMinMove(Board board, int depth, boolean saveMove,
+                              int alpha, int beta) {
+        if (board.winner() >= 0) {
             return boardWinner(board, depth);
         }
         if (depth == 0) {
             return evaluateBoard(board);
         }
-        float score;
-        float minMove = INFTY;
-        List<Move> moves = board.legalMoves();
-        for (Move move : moves) {
-            board.makeMove(move);
+        int score;
+        int minMove = INFTY;
+        ArrayList<int[]> moves = board.emptySquares();
+        for (int[] move : moves) {
+            board.makeMove(move, 0);
             score = findMaxMove(board, depth - 1, false, alpha, beta);
             if (score < minMove) {
                 beta = minMove = score;
@@ -101,15 +97,10 @@ public class MachinePlayer extends Player {
                     _foundMove = move;
                 }
             }
-            board.retract();
+            board.undo(1);
             if (alpha >= beta) {
                 return score;
             }
-        }
-        if (saveMove && (_foundMove == null
-                || _foundMove == twoMovesAgo(board))) {
-            int randint = getGame().randInt(moves.size());
-            _foundMove = moves.get(randint);
         }
         return minMove;
     }

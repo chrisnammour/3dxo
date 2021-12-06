@@ -66,7 +66,7 @@ public class Line implements Iterable<int[]> {
         } else if (countOs == 0 && countXs == 3) {
             return -5;
         } else if (countXs == 4) {
-            return Float.MIN_VALUE;
+            return Integer.MIN_VALUE;
         }
         return 0;
     }
