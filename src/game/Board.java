@@ -30,6 +30,18 @@ public class Board {
         }
     }
 
+    /** Initializes a new board by deep-copying all attributes of an existing Board. */
+    public Board(Board b) {
+        for (int x = 0; x < cubeLength; x += 1) {
+            for (int y = 0; y < cubeLength; y += 1) {
+                for (int z = 0; z < cubeLength; z += 1) {
+                    squares[x][y][z] = b.getSquare(x, y, z);
+                }
+            }
+        }
+        winner = b.winner();
+    }
+
     /** Sets the current fill to X or O, depending on player ID, assumed 0 or 1.
      * Only changes if possible; returns whether it was changed. */
     public boolean makeMove(int[] coords, int pid) {

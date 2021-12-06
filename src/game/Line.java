@@ -39,6 +39,38 @@ public class Line implements Iterable<int[]> {
         return false;
     }
 
+    /** Assigns a score to this line, based on its contents:
+     * 1 if there are two O's and no X's;
+     * 5 if there are 3 such O's and no X;
+     * INFTY if there is a full line of O's;
+     * And the negative corresponding values for X's. */
+    public int getScore(Board b) {
+        int countOs = 0, countXs = 0;
+        for (int i = 1; i < cubeLength; i += 1) {
+            SquareFill next =  b.getSquare(squares[i]);
+            if (next == SquareFill.O || next == SquareFill.O_WIN) {
+                countOs += 1;
+            } else if (next == SquareFill.X || next == SquareFill.X_WIN) {
+                countXs += 1;
+            }
+        }
+
+        if (countOs == 4) {
+            return Integer.MAX_VALUE;
+        }else if (countOs == 3 && countXs == 0) {
+            return 5;
+        } else if (countOs == 2 && countXs == 0) {
+            return 1;
+        } else if (countOs == 0 && countXs == 2) {
+            return -1;
+        } else if (countOs == 0 && countXs == 3) {
+            return -5;
+        } else if (countXs == 4) {
+            return Float.MIN_VALUE;
+        }
+        return 0;
+    }
+
     /** Returns the square type of its first square on B. */
     public SquareFill headType(Board b) {
         return b.getSquare(squares[0]);
