@@ -104,9 +104,9 @@ public class Board {
             if (l.isWinner(this)) {
                 SquareFill winType = l.headType(this);
                 if (winType == SquareFill.X) {
-                    winner = 0;
+                    return 0;
                 } else if (winType == SquareFill.O) {
-                    winner = 1;
+                    return 1;
                 }
             }
         }
