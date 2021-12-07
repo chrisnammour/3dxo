@@ -69,11 +69,17 @@ public class GUI extends Canvas {
 
         newGameMenu.add(newSinglePlayer);
 
-        JMenuItem newTwoPlayer = new JMenuItem("New 2-player game");
-        newTwoPlayer.setActionCommand("2-player");
-        newTwoPlayer.addActionListener(listener);
+        JMenuItem newTwoPlayerX = new JMenuItem("New 2-player game (X starts)");
+        newTwoPlayerX.setActionCommand("2-player-X");
+        newTwoPlayerX.addActionListener(listener);
 
-        newGameMenu.add(newTwoPlayer);
+        newGameMenu.add(newTwoPlayerX);
+
+        JMenuItem newTwoPlayerO = new JMenuItem("New 2-player game (O starts)");
+        newTwoPlayerO.setActionCommand("2-player-O");
+        newTwoPlayerO.addActionListener(listener);
+
+        newGameMenu.add(newTwoPlayerO);
 
         JMenu optionsMenu = new JMenu("Options");
         menuBar.add(optionsMenu);
@@ -102,9 +108,11 @@ public class GUI extends Canvas {
         public void actionPerformed(ActionEvent e) {
             switch (e.getActionCommand()) {
                 case "1-player":
-                    newRound(1); break;
-                case "2-player":
-                    newRound(2); break;
+                    newRound(1, 0); break;
+                case "2-player-X":
+                    newRound(2, 0); break;
+                case "2-player-O":
+                    newRound(2, 1); break;
                 case "undo":
                     gameFrame.undoMoves(); break;
                 case "help":
@@ -114,8 +122,8 @@ public class GUI extends Canvas {
     }
 
     /** Starts a new round with the given number of humanPlayers. */
-    private void newRound(int humanPlayers) {
-        gameFrame.newRound(humanPlayers, 0, new Board());
+    private void newRound(int humanPlayers, int startPlayer) {
+        gameFrame.newRound(humanPlayers, startPlayer, new Board());
     }
 
     /** Displays the help text file, src/help.html, over the current window. */

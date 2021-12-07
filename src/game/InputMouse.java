@@ -9,7 +9,7 @@ import static game.Main.cubeLength;
 import static game.Main.squareWidth;
 
 /** Monitors the screen for any clicks, and converts them into squares and moves
- * to be sent to the gameframe for processing. */
+ * to be sent to the gameFrame for processing. */
 public class InputMouse implements MouseListener {
 
     /** Tracks the last square clicked, to be compared to release.

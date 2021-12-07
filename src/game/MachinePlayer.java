@@ -11,47 +11,52 @@ public class MachinePlayer extends Player {
     private static final int INFTY = Integer.MAX_VALUE;
     /** Whether this player should stop searching for a move. */
     private boolean terminate = false;
+    /** The ID of this player; 0 for X (goes first), 1 for O's (goes second). */
+    private final int pid;
     /** Saves moves discovered by findMove. */
-    private int[] _foundMove;
+    private int[] foundMove;
 
-    public int[] getMove(Board b, int k) {
-        int x = 0, y = 0, z = 0;
-        if (!terminate) {
-            x = randomizer.nextInt(cubeLength);
-            y = randomizer.nextInt(cubeLength);
-            z = randomizer.nextInt(cubeLength);
-        }
-        terminate = false;
-        return new int[]{x, y, z};
+    public MachinePlayer(int pid) {
+        this.pid = pid;
     }
 
     @Override
     public int[] getMove(Board b) {
         Board newBoard = new Board(b);
         int numPossibilities = b.emptySquares().size();
-        findMaxMove(newBoard, getDepth(b), true, -INFTY, INFTY);
-        int[] decision = _foundMove;
-        _foundMove = null;
+        if (pid == 0) {
+            findMaxMove(newBoard, getDepth(b), true, -INFTY, INFTY);
+        } else {
+            findMinMove(newBoard, getDepth(b), true, -INFTY, INFTY);
+        }
+
+        int[] decision = foundMove;
+        foundMove = null;
         if (decision == null) {
             int i = randomizer.nextInt(numPossibilities);
             decision = b.emptySquares().get(i);
         }
+        terminate = false;
         return decision;
     }
 
     /** Find a move from position BOARD and return its value, assuming
-     *  the player is O. The function records the move found in _foundMove
+     *  the player is O. The function records the move found in foundMove
      *  iff SAVEMOVE. The move should have maximal value and have value < BETA.
      *  Subsequent moves test for ALPHA as they call findMaxMove on Black.
      *  Searches up to DEPTH levels. Searching at level 0 simply returns
-     *  a static estimate of the board value and does not set _foundMove. */
+     *  a static estimate of the board value and does not set foundMove.
+     *  To terminate the search, returns the worst possible max. */
     private int findMaxMove(Board board, int depth, boolean saveMove,
                               int alpha, int beta) {
+        if (terminate) {
+            return -INFTY;
+        }
         switch (board.getWinner()) {
             case 0:
-                return Integer.MIN_VALUE + depth;
+                return -INFTY + depth;
             case 1:
-                return Integer.MAX_VALUE - depth;
+                return INFTY - depth;
         }
         if (depth == 0) {
             return evaluateBoard(board);
@@ -65,7 +70,7 @@ public class MachinePlayer extends Player {
             if (score > maxMove) {
                 alpha = maxMove = score;
                 if (saveMove) {
-                    _foundMove = move;
+                    foundMove = move;
                 }
             }
             board.undo(1);
@@ -77,18 +82,22 @@ public class MachinePlayer extends Player {
     }
 
     /** Find a move from position BOARD and return its value, assuming
-     *  the player is X. The function records the move found in _foundMove
+     *  the player is X. The function records the move found in foundMove
      *  iff SAVEMOVE. The move should have minimal value and have value > ALPHA.
      *  Subsequent moves test for BETA as they call findMaxMove on White.
      *  Searches up to DEPTH levels. Searching at level 0 simply returns
-     *  a static estimate of the board value and does not set _foundMove. */
+     *  a static estimate of the board value and does not set foundMove.
+     *  To terminate the search, returns the worst possible min. */
     private int findMinMove(Board board, int depth, boolean saveMove,
                               int alpha, int beta) {
+        if (terminate) {
+            return INFTY;
+        }
         switch (board.getWinner()) {
             case 0:
-                return Integer.MIN_VALUE + depth;
+                return -INFTY + depth;
             case 1:
-                return Integer.MAX_VALUE - depth;
+                return INFTY - depth;
         }
         if (depth == 0) {
             return evaluateBoard(board);
@@ -102,7 +111,7 @@ public class MachinePlayer extends Player {
             if (score < minMove) {
                 beta = minMove = score;
                 if (saveMove) {
-                    _foundMove = move;
+                    foundMove = move;
                 }
             }
             board.undo(1);

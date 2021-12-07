@@ -39,11 +39,18 @@ public class GameFrame extends Canvas implements Runnable {
         stopLoop();
         board = b;
         currPlayerID = startPlayer;
-        players[0] = new HumanPlayer();
-        if (numPlayers == 1) {
-            players[1] = new MachinePlayer();
-        } else {
-            players[1] = new HumanPlayer();
+        switch (numPlayers) {
+            case 0:
+                players[0] = new MachinePlayer(0);
+                players[1] = new MachinePlayer(1);
+                break;
+            case 1:
+                players[0] = new HumanPlayer();
+                players[1] = new MachinePlayer(1);
+                break;
+            default:
+                players[0] = new HumanPlayer();
+                players[1] = new HumanPlayer();
         }
         startFrame();
         Thread gameLoop = new Thread(this);
@@ -64,6 +71,7 @@ public class GameFrame extends Canvas implements Runnable {
                 moveCoords = players[currPlayerID].getMove(board);
                 moveMade = board.makeMove(moveCoords, currPlayerID);
             }
+            System.out.println("Player " + currPlayerID + ": " + moveCoords);
             if (moveMade) {
                 drawSquare(moveCoords);
                 currPlayerID = 1 - currPlayerID;
@@ -100,8 +108,8 @@ public class GameFrame extends Canvas implements Runnable {
         g.dispose();
     }
 
-    /** Draws the winner on screen, assuming their winning line has already been
-     * changed in board. */
+    /** Draws the winner on screen, assuming their winning squares have
+     *  already been changed in the board. */
     private void displayWinner() {
         BufferStrategy bs = getBufferStrategy();
         Graphics g = bs.getDrawGraphics();
