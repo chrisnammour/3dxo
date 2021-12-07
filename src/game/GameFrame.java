@@ -2,6 +2,7 @@ package game;
 
 import java.awt.*;
 import java.awt.image.BufferStrategy;
+import java.util.Arrays;
 
 import static game.Main.squareWidth;
 
@@ -36,6 +37,7 @@ public class GameFrame extends Canvas implements Runnable {
      * Starts with player=startPlayer, and numPlayers human players.
      * Assumes these values are valid. */
     public void newRound(int numPlayers, int startPlayer, Board b) {
+        System.out.println("New round!");
         stopLoop();
         board = b;
         currPlayerID = startPlayer;
@@ -71,7 +73,7 @@ public class GameFrame extends Canvas implements Runnable {
                 moveCoords = players[currPlayerID].getMove(board);
                 moveMade = board.makeMove(moveCoords, currPlayerID);
             }
-            System.out.println("Player " + currPlayerID + ": " + moveCoords);
+            System.out.println("Player " + currPlayerID + ": " + Arrays.toString(moveCoords));
             if (moveMade) {
                 drawSquare(moveCoords);
                 currPlayerID = 1 - currPlayerID;

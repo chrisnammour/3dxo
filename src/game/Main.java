@@ -29,20 +29,20 @@ public class Main {
             case 0:
                 break;
             case 1:
-                if (args[0].equals("1") || args[0].equals("2")) {
+                if (args[0].equals("0") || args[0].equals("1") || args[0].equals("2")) {
                     players = Integer.parseInt(args[0]);
                 } else {
-                    System.out.println("Number of players must be either 1 or 2.");
+                    System.out.println("Number of players must be 0, 1 or 2.");
                     terminate = true;
                 }
                 break;
             case 2:
-                if ((args[0].equals("1") || args[0].equals("2"))
+                if ((args[0].equals("0") || args[0].equals("1") || args[0].equals("2"))
                         && (args[1].equals("1") || args[1].equals("2"))) {
                     players = Integer.parseInt(args[0]);
                     starts = Integer.parseInt(args[1]) - 1;
                 } else {
-                    System.out.println("Number of players must be either 1 or 2.");
+                    System.out.println("Number of players must be 0, 1 or 2.");
                     System.out.println("Starting player must be either 1 or 2.");
                     terminate = true;
                 }

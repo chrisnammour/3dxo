@@ -154,7 +154,7 @@ public class MachinePlayer extends Player {
      * squares still remaining in B. */
     private static int getDepth(Board b) {
         int numPossibilities = b.emptySquares().size();
-        return  5 - 4 * numPossibilities / ((int) Math.pow(cubeLength, 3));
+        return  7 - 4 * numPossibilities / ((int) Math.pow(cubeLength, 3));
     }
 
     @Override

@@ -53,7 +53,7 @@ public class InputMouse implements MouseListener {
 
     /** Returns the integer coordinates [x, y, z] corresponding to the given
      * pixel coordinates (px, py). Null if not on a square. */
-    public static int[] squareCoords(int px, int py) {
+    private static int[] squareCoords(int px, int py) {
         int x, y, z = -1;
         for (int i = 0; i < cubeLength; i += 1) {
             if (px > squareWidth + squareWidth * (cubeLength + 1) * i
