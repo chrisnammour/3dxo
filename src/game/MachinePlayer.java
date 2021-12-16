@@ -3,6 +3,7 @@ package game;
 import java.util.ArrayList;
 import static game.Main.cubeLength;
 import static game.Main.randomizer;
+import static game.Board.SquareFill;
 
 /** Generates moves intelligently based on the state of the board.
  * Always assumes it is playing O's. */
@@ -22,12 +23,16 @@ public class MachinePlayer extends Player {
 
     @Override
     public int[] getMove(Board b) {
+        foundMove = searchForThreeLine(b);
+        if (foundMove != null) {
+            return foundMove;
+        }
         Board newBoard = new Board(b);
         int numPossibilities = b.emptySquares().size();
         if (pid == 0) {
-            findMaxMove(newBoard, getDepth(b), true, -INFTY, INFTY);
-        } else {
             findMinMove(newBoard, getDepth(b), true, -INFTY, INFTY);
+        } else {
+            findMaxMove(newBoard, getDepth(b), true, -INFTY, INFTY);
         }
 
         int[] decision = foundMove;
@@ -38,6 +43,35 @@ public class MachinePlayer extends Player {
         }
         terminate = false;
         return decision;
+    }
+
+    /** Searches for a line where three of the squares are of one type, and the
+     * fourth is empty. Returns the empty square, or null if none exist.
+     * If multiple are found, returns one corresponding to this player's PID
+     * (if possible -- otherwise any of the remaining ones.) */
+    private int[] searchForThreeLine(Board b) {
+        int[] lastX = null, lastO = null;
+        for (Line l : Line.lines()) {
+            int[] e = l.lastEmpty(b);
+            SquareFill lType = SquareFill.EMPTY;
+            if (e != null) {
+                for (int[] s : l) {
+                    if (s != e) {
+                        lType = b.getSquare(s);
+                    }
+                }
+                if (lType == SquareFill.X) {
+                    lastX = e;
+                } else if (lType == SquareFill.O) {
+                    lastO = e;
+                }
+            }
+        }
+        if (pid == 0) {
+            return lastX != null ? lastX : lastO;
+        } else {
+            return lastO != null ? lastO : lastX;
+        }
     }
 
     /** Find a move from position BOARD and return its value, assuming
@@ -138,10 +172,10 @@ public class MachinePlayer extends Player {
         for (int x = 1; x < cubeLength - 1; x += 1) {
             for (int y = 1; y < cubeLength - 1; y += 1) {
                 for (int z = 1; z < cubeLength - 1; z += 1) {
-                    Board.SquareFill s = b.getSquare(x, y, z);
-                    if (s == Board.SquareFill.O || s == Board.SquareFill.O_WIN) {
+                    SquareFill s = b.getSquare(x, y, z);
+                    if (s == SquareFill.O || s == SquareFill.O_WIN) {
                         score += 2;
-                    } else if (s == Board.SquareFill.X || s == Board.SquareFill.X_WIN) {
+                    } else if (s == SquareFill.X || s == SquareFill.X_WIN) {
                         score -= 2;
                     }
                 }

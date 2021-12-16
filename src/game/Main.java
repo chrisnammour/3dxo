@@ -49,7 +49,7 @@ public class Main {
                 break;
             default:
                 System.out.println("Please use two arguments.");
-                System.out.println("1: Number of players, must be either 1 or 2.");
+                System.out.println("1: Number of players, must be either 0, 1 or 2.");
                 System.out.println("2: Starting player, must be either 1 or 2.");
                 terminate = true;
         }

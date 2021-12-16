@@ -39,6 +39,27 @@ public class Line implements Iterable<int[]> {
         return false;
     }
 
+    /** If this line has exactly one empty square in B, and the others are of the
+     * same type, returns the coords of the empty square. Otherwise, returns null. */
+    public int[] lastEmpty(Board b) {
+        int countOs = 0, countXs = 0;
+        int[] emptyCoords = null;
+        for (int i = 0; i < cubeLength; i += 1) {
+            SquareFill next =  b.getSquare(squares[i]);
+            if (next == SquareFill.O || next == SquareFill.O_WIN) {
+                countOs += 1;
+            } else if (next == SquareFill.X || next == SquareFill.X_WIN) {
+                countXs += 1;
+            } else {
+                emptyCoords = squares[i];
+            }
+        }
+        if ((countOs == 3 && countXs == 0) || (countOs == 0 && countXs == 3))  {
+            return emptyCoords;
+        }
+        return null;
+    }
+
     /** Assigns a score to this line, based on its contents:
      * 1 if there are two O's and no X's;
      * 5 if there are 3 such O's and no X;
