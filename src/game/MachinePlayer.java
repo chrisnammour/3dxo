@@ -174,9 +174,9 @@ public class MachinePlayer extends Player {
                 for (int z = 1; z < cubeLength - 1; z += 1) {
                     SquareFill s = b.getSquare(x, y, z);
                     if (s == SquareFill.O || s == SquareFill.O_WIN) {
-                        score += 2;
+                        score += 1.5;
                     } else if (s == SquareFill.X || s == SquareFill.X_WIN) {
-                        score -= 2;
+                        score -= 1.5;
                     }
                 }
             }
