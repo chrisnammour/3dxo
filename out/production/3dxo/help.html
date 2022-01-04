@@ -4,25 +4,43 @@
 
 <body style="font-family: serif; background-color: #EFEFEF; color: black; font-size: 14px; ">
 
-<h1> Tanks </h1>
+<h1> 3DXO </h1>
 
 <p>
-    The concept was shamelessly ripped from a childhood favorite, Tank Trouble.
+    Just like regular XO, but three-dimensional (and four-sided).
+</p>
+
+<br />
+
+<h2>Structure</h2>
+<p>
+    In a regular three-by-three XO grid, a player wins by placing three X's or O's
+    in a line, either vertically, horizontally, or diagonally.<br />
+    In this version, each of the four grids similarly functions as a standalone grid,
+    where one can win by placing four matching pieces in a row. But there are more options.<br />
+    Here, one must imagine that the four grids are stacked on top of each other, to form a cube.
+    This is to say, the first grid is on top of the second, which is on top of the third, which is on top of the fourth.<br />
+    Then, any four aligned squares within this cube will form a valid winning line. <br />
+    <br />
+    For instance, the top-left corners of all four grids, together form a valid line
+    (descending through the layers). Any such 'stacking' will work. <br />
+    Then, all remaining lines can be described as follows.
+    Start with any (regular) line on the leftmost grid. Traverse it from one end to the other.
+    But then, at each new piece, move one grid to the right. <br />
+    In doing so, you are going down through the cube diagonally. <br />
+    <br />
+    Due to the lack of drawings in this tutorial, you are encouraged to play around with it to see what I mean. <br />
 </p>
 
 <br />
 
 <h2>Gameplay</h2>
 <p>
-    The game is played in a succession of short rounds. The object of the game is to destroy the opposing tank(s),
-    and be the last tank alive at the end of the round. <br />
-    All tanks try and shoot each other, using bullets as well as powerups (detailed below). One hit kills a player immediately. <br />
-    Once all other players have died, the remaining player must survive for 5 additional seconds in order to win the round and earn a point. <br />
-    There is no score limit, so you can play as many rounds as you'd like. <br />
+    As in regular XO, players take turns placing their pieces on the board to try and make lines. <br />
+    The first one to make a line (as detailed above) wins. <br />
     <br />
-    The game can be played with 2 players, in which case two people share the keyboard and play on the same screen. <br />
-    The game also accommodates 3 or 4 players, in which case two keyboards are necessary, one of which has a number pad. <br />
-    In addition, one can play the game alone, against a computer-controlled player, which comes in three different difficulty levels. <br />
+    The game can be played with 2 players, in which case two people take turns with the mouse. <br />
+    One can also play the game alone, against a computer-controlled player. <br />
 </p>
 
 <br />
@@ -30,54 +48,16 @@
 <h2>Controls</h2>
 
 <p>
-    Player 1 controls the blue tank, using the WASD and Q keys.  <br />
-    Hold W to advance, S to reverse, and A and D to turn left and right respectively. <br />
-    Pressing Q shoots a bullet, or triggers the equipped powerup (see below). <br />
+    Players use the mouse to place pieces. Simply click on the desired square to place a piece;
+    it will automatically match the current player (X or O). <br />
     <br />
-    If the game is set to two players, then the second player controls the green tank with the arrow keys and M. <br />
-    Similarly, the arrow keys advance, reverse, and turn, and the M key shoots. <br />
+    If the game has not been won yet, you can click on Options > Undo to revert to the previous move. <br />
+    When playing alone, this will undo the CPU's move as well as the player's. <br />
     <br />
-    A third player uses the TFGH keys to control the red tank, and the E key to shoot. <br />
-    A fourth player uses the 5, 1, 2 and 3 keys on a number pad to control the gold tank, and the Return/Enter key to shoot. <br />
-    <br />
-    To pause the game, press the P key. Press it again to resume. <br />
-</p>
-
-<br />
-
-<h2>Powerups</h2>
-
-<p>
-    The game features several powerups, each of which can be equipped by driving over a square containing its image. <br />
-    The equipped powerup will be displayed on your tank's image at the bottom of the screen. <br />
-    You may only equip one powerup at a time, and you must use up your current powerup to be able to equip a new one, or shoot normally again. <br />
-    <br />
-    There are four powerups in the game: <br />
-    <b>Shotgun: </b> The next time you shoot, your tank will fire three fast but short-lived bullets simultaneously.
-    Ideal for catching up to fleeing enemies! <br />
-    <b>Sniper:</b> This allows you to shoot one very fast bullet that goes through walls. It can hit an opponent from anywhere! <br />
-    <b>Bomb: </b> Once shot, this slow but deadly bullet will wait for your signal to detonate and release deadly shrapnel
-    in all directions. Watch out, it has a time limit, and can kill you too! <br />
-    <b>Mines: </b> This powerup will give you three mines to place on the battlefield. Your tank will not be damaged by them,
-    but they will destroy enemies!
-</p>
-
-<br />
-
-<h2>Settings</h2>
-
-<p>
-    The Settings menu on the top left allows for controlling certain aspects of gameplay. <br />
-    The powerups button toggles the spawning of powerups on or off. <br />
-    The music button toggles the playing of background music. <br />
-    The SFX button toggles the playing of in-game sound effects. <br />
-    <br />
-    The "Set difficulty" button opens a dialog which allows you to select the computer player's difficulty.
-    Any change will come into effect at the start of the next round where you play against the CPU. <br />
-    <br />
-    Finally, the "Change dimensions" button opens up two dialogs which ask you to set the size of the battlefield. <br />
-    Select the number of rows, then the number of columns, that you would like the battlefield to have. <br />
-    Your changes will manifest at the start of the next round.
+    To start a new game, click on New Game and choose among the options.
+    The single-player game defaults to X for the player, who will start.
+    For two-player games, you can choose whether X or O starts,
+    and decide who controls which amongst yourselves.<br />
 </p>
 
 <br />
